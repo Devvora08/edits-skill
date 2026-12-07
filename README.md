@@ -11,7 +11,7 @@ video, which is why it keeps getting better.
 | Skill | Makes | What it does |
 |---|---|---|
 | [`shorts-edit`](.claude/skills/shorts-edit/) | **Shorts / Reels** (9:16, 45 s to 3 min) | Cuts retakes and dead air, word-highlight captions, animated overlays and full-frame explainer scenes (glass looks: aurora, dusk, bloom, paper, ink), B-roll, camera moves, subtle SFX, a music bed, render + checks. Face cam, face cam + voiceover, or fully animated. |
-| [`davinci-edit`](.claude/skills/davinci-edit/) | **Long-form** (16:9, 5 to 25 min) | **Fully animated from a voiceover alone**: chapter title cards, per-chapter gradients, near-real app UIs (X, YouTube, n8n, LinkedIn...), plain subtitles, SFX. No extra software. Optionally, **footage edits in DaVinci Resolve** through the DaVinci Resolve MCP server. |
+| [`davinci-edit`](.claude/skills/davinci-edit/) | **Long-form** (16:9, 5 to 25 min) | **Fully animated from a voiceover alone**: chapter title cards, per-chapter gradients, near-real app UIs (X, YouTube, n8n, LinkedIn...), plain subtitles, SFX. No extra software. **Notebook reels** (9:16): graph paper, kinetic captions, brand-colour themes, fast how-to motion. Optionally, **footage edits in DaVinci Resolve** through the DaVinci Resolve MCP server. |
 
 ## Quick start
 
@@ -37,6 +37,7 @@ Already have a project? Copy `.claude/skills/shorts-edit` and `.claude/skills/da
 | A Short from face-cam clips | `Edit this short: edited_videos/day_5` |
 | A Short from a voiceover only | `Animate this voiceover into a short: edited_videos/ai_tip` |
 | A long animated video | `Animate my voiceover into a long video: edited_videos/first_week` |
+| A notebook-style reel | `Make a notebook reel from this voiceover: edited_videos/ai_tip` |
 | A long footage edit in Resolve | `Edit this in Resolve: edited_videos/vlog_03` |
 | Fix something | `At 0:22 the text is too small. Around 0:14 there's a flash, take it out.` |
 | Make it learn | `Save this to the skill.` |

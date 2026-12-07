@@ -1,0 +1,112 @@
+/* Notebook reel kit: graph-paper look for 9:16 reels (see ../REEL-STYLE.md).
+   Everything is authored in native 1080x1920 px inside .nb. Fonts: Geist, GeistMono, Fraunces (italic). */
+@font-face { font-family: Geist; src: url(fonts/Geist-wght.woff2) format('woff2'); font-weight: 100 900; }
+@font-face { font-family: GeistMono; src: url(fonts/GeistMono-wght.woff2) format('woff2'); font-weight: 100 900; }
+@font-face { font-family: Fraunces; src: url(fonts/Fraunces-opsz-italic.woff2) format('woff2'); font-style: italic; font-weight: 100 900; }
+
+/* ---- topic themes: set data-theme on .nb ------------------------------------------------------------ */
+.nb { --paper: #f3f1ec; --ink: #121212; --soft: #5c5a55; --grid: rgba(18,18,18,.075); --accent: #e5322d; --accent-2: #121212; --card: #ffffff; --win: #1c1b19; }
+.nb[data-theme="claude"]  { --paper: #f4f0e8; --ink: #141413; --grid: rgba(20,20,19,.075); --accent: #d97757; --accent-2: #c15f3c; --win: #1f1e1d; }
+.nb[data-theme="gpt"]     { --paper: #f4f4f4; --ink: #0d0d0d; --grid: rgba(0,0,0,.07);    --accent: #0d0d0d; --accent-2: #6e6e6e; --win: #171717; }
+.nb[data-theme="gemini"]  { --paper: #f2f4fa; --ink: #131722; --grid: rgba(19,23,34,.07); --accent: #4b7bf5; --accent-2: #a46ad7; --win: #1b1f2b; }
+.nb[data-theme="nvidia"]  { --paper: #f1f3ee; --ink: #111;    --grid: rgba(17,17,17,.075); --accent: #76b900; --accent-2: #3f6400; --win: #161616; }
+.nb[data-theme="meta"]    { --paper: #f1f4f9; --ink: #10141c; --grid: rgba(16,20,28,.07); --accent: #0866ff; --accent-2: #0a3d91; --win: #171b24; }
+.nb[data-theme="deepseek"]{ --paper: #f1f3fb; --ink: #12152a; --grid: rgba(18,21,42,.07); --accent: #4d6bfe; --accent-2: #2a3fb0; --win: #181b2e; }
+.nb[data-theme="grok"]    { --paper: #f2f2f2; --ink: #000;    --grid: rgba(0,0,0,.07);    --accent: #000;    --accent-2: #555;    --win: #111; }
+.nb[data-theme="perplexity"]{ --paper: #eff4f3; --ink: #101b1d; --grid: rgba(16,27,29,.07); --accent: #20808d; --accent-2: #13525a; --win: #142022; }
+
+/* ---- page -------------------------------------------------------------------------------------------- */
+.nb { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; color: var(--ink);
+  font-family: Geist, system-ui, sans-serif; background: var(--paper); }
+.nb-paper { position: absolute; inset: -60px; pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px; }
+.nb-paper::after { content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,.07) 100%); }
+.nb-cam { position: absolute; inset: 0; transform-origin: 50% 45%; }   /* everything that drifts with the camera */
+.abs { position: absolute; }
+
+/* ---- top kinetic caption (the subtitles of this style) -------------------------------------------- */
+.nb-cap { position: absolute; left: 70px; right: 150px; top: 170px; font-size: 62px; line-height: 1.08; font-weight: 500;
+  letter-spacing: -.02em; z-index: 20; }
+.nb-cap .w { display: inline-block; opacity: 0; margin-right: .22em; }
+.nb-cap .k { font-family: Fraunces, serif; font-style: italic; font-weight: 400; color: var(--accent); letter-spacing: -.01em; }
+
+/* ---- headline label: condensed heavy uppercase, accent word ---------------------------------------- */
+.nb-head { position: absolute; transform-origin: 0 50%; }
+.nb-head small { display: block; font: 500 24px GeistMono, monospace; color: var(--soft); margin: 0 0 6px 4px; }
+.nb-head b { display: block; font-weight: 900; font-size: 104px; line-height: .9; letter-spacing: -.035em; text-transform: uppercase;
+  transform: scaleX(.8); transform-origin: 0 50%; white-space: nowrap; }
+.nb-head em { font-style: normal; color: var(--accent); }
+
+/* ---- step badge ------------------------------------------------------------------------------------- */
+.nb-badge { position: absolute; width: 78px; height: 84px; border-radius: 16px; background: var(--ink); color: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 18px rgba(0,0,0,.25); }
+.nb-badge b { font-size: 50px; font-weight: 800; line-height: 1; }
+.nb-badge i { display: flex; gap: 4px; margin-top: 6px; }
+.nb-badge i s { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.35); }
+.nb-badge i s.on { background: var(--accent); }
+
+/* ---- cards ------------------------------------------------------------------------------------------- */
+.nb-card { position: absolute; background: var(--card); border-radius: 22px; padding: 26px 30px;
+  box-shadow: 0 2px 0 rgba(0,0,0,.05), 0 18px 40px rgba(0,0,0,.14); }
+.nb-card .t { font-weight: 700; font-size: 40px; letter-spacing: -.02em; }
+.nb-card .s { font: 400 22px GeistMono, monospace; color: var(--soft); margin-top: 6px; }
+.nb-card.hot { outline: 5px solid var(--accent); }
+.nb-num { display: inline-flex; width: 64px; height: 64px; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 800;
+  font-size: 40px; align-items: center; justify-content: center; margin-right: 18px; vertical-align: middle; }
+.nb-card.hot .nb-num { background: var(--accent); }
+
+/* sticky note / checklist (bottom-left) */
+.nb-note { position: absolute; background: #fff; border-radius: 14px; padding: 18px 24px 20px; width: 330px;
+  box-shadow: 0 14px 30px rgba(0,0,0,.16); }
+.nb-note small { font: 600 20px GeistMono, monospace; color: var(--soft); letter-spacing: .08em; }
+.nb-note .row { display: flex; align-items: center; gap: 14px; margin-top: 10px; font-weight: 900; font-size: 42px;
+  text-transform: uppercase; letter-spacing: -.03em; }
+.nb-note .row > span { display: inline-block; transform: scaleX(.82); transform-origin: 0 50%; white-space: nowrap; }
+.nb-note .box { width: 34px; height: 34px; border-radius: 7px; border: 4px solid var(--ink); flex: none; position: relative; }
+.nb-note .box.ok { background: var(--ink); }
+.nb-note .box.ok::after { content: ''; position: absolute; left: 8px; top: 2px; width: 9px; height: 17px;
+  border: solid #fff; border-width: 0 4px 4px 0; transform: rotate(45deg); }
+.nb-note .row.todo { color: var(--accent); }
+.nb-note .row.todo .box { border-color: var(--accent); }
+
+/* app window (dark, e.g. a Claude Code / ChatGPT desktop chat) */
+.nb-win { position: absolute; background: var(--win); color: #eee; border-radius: 22px; overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0,0,0,.35); font-size: 26px; }
+.nb-win .bar { height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 20px; color: #bbb; font-size: 22px;
+  border-bottom: 1px solid rgba(255,255,255,.07); }
+.nb-win .bar i { width: 13px; height: 13px; border-radius: 50%; background: #555; }
+.nb-win .bar i:nth-child(1) { background: #ff5f57; } .nb-win .bar i:nth-child(2) { background: #febc2e; } .nb-win .bar i:nth-child(3) { background: #28c840; }
+.nb-win .body { padding: 30px; }
+.nb-win .prompt { margin: 0 22px 22px; border-radius: 16px; background: rgba(255,255,255,.07); padding: 18px 22px; color: #999;
+  font-size: 24px; min-height: 30px; }
+.nb-win .prompt .typed { color: #fff; }
+.nb-win .line { display: flex; align-items: center; gap: 14px; padding: 10px 0; color: #ddd; }
+.nb-win .line .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); flex: none; }
+
+/* folder */
+.nb-folder { position: absolute; width: 420px; height: 300px; }
+.nb-folder .back { position: absolute; inset: 30px 0 0; border-radius: 22px; background: #4f9ef0; }
+.nb-folder .tab { position: absolute; left: 0; top: 0; width: 170px; height: 60px; border-radius: 18px 18px 0 0; background: #4f9ef0; }
+.nb-folder .front { position: absolute; left: 0; right: 0; bottom: 0; height: 200px; border-radius: 22px;
+  background: linear-gradient(#8cc3fa, #69aef5); display: flex; align-items: center; justify-content: center; }
+.nb-folder .front span { background: #fff; color: #1d5fb0; font-weight: 700; font-size: 30px; padding: 12px 22px; border-radius: 12px; }
+
+/* accent marks */
+.nb-ring { position: absolute; overflow: visible; pointer-events: none; }
+.nb-ring path { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round; }
+.nb-pulse { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%;
+  border: 6px solid var(--accent); opacity: 0; }
+.nb-cursor { position: absolute; width: 46px; height: 46px; z-index: 30; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+.nb-stamp { position: absolute; border: 8px solid var(--accent); color: var(--accent); font-weight: 900; font-size: 92px;
+  padding: 2px 26px; border-radius: 14px; text-transform: uppercase; letter-spacing: -.02em; mix-blend-mode: multiply; }
+
+/* presenter corner (bottom-right): the rig, or a still stand-in */
+.nb-presenter { position: absolute; right: -30px; bottom: -40px; width: 400px; z-index: 15; }
+
+/* halftone wipe between sections */
+.nb-wipe { position: absolute; inset: 0; z-index: 50; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, var(--ink) 46%, transparent 48%) 0 0 / 54px 54px; }

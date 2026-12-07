@@ -1,0 +1,68 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="notebook.css">
+<script src="gsap.min.js"></script><script src="notebook.js"></script>
+<style>html,body{margin:0;background:#000}</style>
+</head><body>
+<div id="root" data-composition-id="nbtest" data-start="0" data-duration="9" data-fps="30" data-width="1080" data-height="1920" style="position:relative;width:1080px;height:1920px;overflow:hidden">
+<div class="nb" data-theme="claude">
+  <div class="nb-paper"></div>
+  <div class="nb-cap" id="cap"></div>
+  <div class="nb-cam" id="cam">
+    <!-- A: what it is -->
+    <div class="nb-head" id="h1" style="left:80px;top:430px"><small>// my editor</small><b>Claude <em>edits</em> it</b></div>
+    <div class="nb-win" id="w1" style="left:110px;top:640px;width:860px">
+      <div class="bar"><i></i><i></i><i></i><span style="margin-left:14px">AI Video Editor</span></div>
+      <div class="body">
+        <div class="line"><span class="dot"></span>Read SKILL.md · 512 lines</div>
+        <div class="line"><span class="dot"></span>Cut retakes + dead air</div>
+        <div class="line"><span class="dot"></span>Captions, scenes, SFX</div>
+        <div class="line"><span class="dot"></span>Render 1080×1920 ✓</div>
+      </div>
+      <div class="prompt">› <span class="typed" id="ty1"></span></div>
+    </div>
+    <div class="nb-badge" id="b1" style="left:920px;top:300px"><b>1</b><i><s class="on"></s><s></s><s></s></i></div>
+    <!-- B: steps -->
+    <div class="nb-head" id="h2" style="left:80px;top:430px;opacity:0"><small>// you need</small><b>3 <em>steps</em></b></div>
+    <div class="nb-card" id="c1" style="left:90px;top:640px;width:400px;opacity:0"><span class="nb-num">1</span><span class="t">Claude Code</span><div class="s">// desktop app</div></div>
+    <div class="nb-card hot" id="c2" style="left:560px;top:690px;width:400px;opacity:0"><span class="nb-num">2</span><span class="t">Clone repo</span><div class="s">// edits-skill</div></div>
+    <div class="nb-card" id="c3" style="left:200px;top:900px;width:460px;opacity:0"><span class="nb-num">3</span><span class="t">Drop a clip</span><div class="s">// "edit this short"</div></div>
+    <div class="nb-folder" id="f1" style="left:330px;top:1100px;opacity:0"><div class="tab"></div><div class="back"></div><div class="front"><span>edits-skill</span></div></div>
+    <!-- C: CTA -->
+    <div class="nb-head" id="h3" style="left:80px;top:520px;opacity:0"><small>// free, open source</small><b>Comment</b></div>
+    <div class="nb-stamp" id="st" style="left:150px;top:700px;opacity:0;font-size:190px">SKILL</div>
+  </div>
+  <div class="nb-note" id="note" style="left:60px;top:1440px">
+    <small>STEP 2</small>
+    <div class="row"><span class="box" id="x1"></span><span>Claude Code</span></div>
+    <div class="row"><span class="box" id="x2"></span><span>The skill</span></div>
+    <div class="row todo"><span class="box"></span><span>Your clip</span></div>
+  </div>
+  <!-- presenter corner: put your character or face cam here (.nb-presenter) -->
+  <svg class="nb-cursor" id="cur" viewBox="0 0 24 24" style="left:0;top:0"><path d="M3 2l7 19 2.6-7.6L20 11z" fill="#111" stroke="#fff" stroke-width="1.6"/></svg>
+  <div class="nb-pulse" id="pul"></div>
+  <div class="nb-wipe" id="wipe"></div>
+</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true }); const N = NB(tl, { seed: 7 }); const $ = (s) => document.querySelector(s);
+const W = (str, t0, step, keys) => str.split(' ').map((t, i) => ({ t, s: t0 + i * step, k: (keys || []).includes(i) }));
+N.caption($('#cap'), [...W('I made Claude edit every reel I post.', .1, .21, [2]),
+                      ...W('You need three things, all free.', 3.05, .22, [3]),
+                      ...W('Comment skill and I will send it.', 6.1, .2, [1])], { perPage: 8 });
+N.drift('#cam', 0, 9, 1.04);
+N.pop('#h1', .2).pop('#b1', .35, { rot: 4 }).slide('#w1', .45, 'up', { rot: -1.2 }).wobble('#w1', 1, 3);
+N.type($('#ty1'), 'Edit this short: day_5', 1.0, 26);
+gsap.set('#cur', { x: 820, y: 1300 }); N.click('#cur', '#pul', 2.3, 560, 1180);
+N.pop('#note', .6, { rot: -3 }).tick($('#x1'), 2.4);
+N.wipe($('#wipe'), 2.75);
+tl.set(['#h1', '#w1', '#b1'], { opacity: 0 }, 2.93);
+N.pop('#h2', 3.0).pop('#c1', 3.2).pop('#c2', 3.45).pop('#c3', 3.7).slide('#f1', 4.0, 'down', { rot: 2 });
+N.ring($('.nb-cam'), 4.3, { x: 560, y: 690, w: 400, h: 140 }, { out: 5.9 });
+N.tick($('#x2'), 4.5).punch('#cam', 4.3);
+N.out(['#h2', '#c1', '#c2', '#c3', '#f1'], 5.95);
+N.pop('#h3', 6.1).pop('#st', 6.35, { from: 1.6, rot: -6, y: 0 }).punch('#cam', 6.35).wobble('#st', 6.6, 9, 1);
+tl.to({}, { duration: 9 }, 0);
+window.__timelines = window.__timelines || {}; window.__timelines.nbtest = tl;
+</script>
+</body></html>

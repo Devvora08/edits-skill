@@ -29,6 +29,9 @@ for long-form work.
 kit in `animated/` (scripts, shared look, and the approved "My First Week on YouTube" chapters as a scene library).
 It is the creator's approved process for 5 to 10 minute animated videos: start there every time.
 
+**A 9:16 animated reel in the "notebook" look** (graph paper, kinetic top caption, brand-colour theme, fast wonky
+motion, presenter in the corner)? Follow `references/notebook-reels.md` and the kit in `animated/notebook/`.
+
 **This skill keeps learning.** When the creator gives a note worth keeping and says **"save this to the skill"**, write
 it into the right section here as one plain rule. A new rule that contradicts an old one replaces it.
 
