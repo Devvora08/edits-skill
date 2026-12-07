@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Geist;src:url(fonts/Geist-wght.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:GeistMono;src:url(fonts/GeistMono-wght.woff2) format("woff2");font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+html,body{width:1440px;height:1800px;overflow:hidden;background:#1a120c}
+/* wooden desk */
+.desk{position:absolute;inset:0;
+  background:
+   repeating-linear-gradient(92deg,rgba(0,0,0,.18) 0 2px,transparent 2px 9px,rgba(255,200,150,.05) 9px 11px,transparent 11px 23px),
+   repeating-linear-gradient(88deg,rgba(0,0,0,.12) 0 40px,transparent 40px 95px),
+   linear-gradient(180deg,#3a2416,#5b3a22 40%,#4a2e1a);}
+.stage{position:absolute;inset:0;perspective:2600px;perspective-origin:50% 0%}
+/* laptop lid */
+.lid{position:absolute;left:200px;top:-120px;width:1040px;height:2250px;border-radius:70px;
+  transform:rotateX(27deg) rotateZ(-3deg);transform-origin:50% 0;transform-style:preserve-3d;
+  background:
+   repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),
+   radial-gradient(120% 60% at 30% 25%,#9c9a96,#7b7975 45%,#5f5d5a 100%);
+  box-shadow:0 0 0 6px #4b4947,0 80px 120px rgba(0,0,0,.7),inset 0 2px 0 rgba(255,255,255,.35),inset 0 -30px 60px rgba(0,0,0,.25);}
+.lid::after{content:"";position:absolute;inset:0;border-radius:70px;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 42%,transparent 55%)}
+.grid{position:absolute;left:70px;right:70px;top:170px;display:grid;grid-template-columns:1fr 1fr;column-gap:60px;row-gap:70px}
+.item{display:flex;flex-direction:column;align-items:center;gap:26px}
+.item:nth-child(odd){transform:rotate(-2.5deg)}
+.item:nth-child(even){transform:rotate(2deg) translateY(70px)}
+/* die-cut sticker */
+.stk{position:relative;width:290px;height:290px;filter:drop-shadow(0 4px 2px rgba(0,0,0,.35)) drop-shadow(0 22px 24px rgba(0,0,0,.35))}
+.stk svg{width:100%;height:100%;display:block}
+.foil{position:absolute;inset:0;mix-blend-mode:color-dodge;opacity:.42;pointer-events:none;
+  background:conic-gradient(from 210deg at 35% 30%,#ff6ad5,#ffd36a,#6affc1,#6ad2ff,#c86aff,#ff6ad5);
+  -webkit-mask:var(--m) center/contain no-repeat}
+.gloss{position:absolute;inset:0;pointer-events:none;-webkit-mask:var(--m) center/contain no-repeat;
+  background:linear-gradient(140deg,rgba(255,255,255,.55) 0,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 70%,rgba(255,255,255,.18) 100%)}
+.label{background:#f1e3c6;border-radius:18px;padding:20px 30px 22px;min-width:300px;max-width:430px;
+  box-shadow:0 0 0 5px #fbf4e4,0 4px 2px rgba(0,0,0,.3),0 20px 26px rgba(0,0,0,.35);
+  background-image:linear-gradient(160deg,rgba(255,255,255,.45),rgba(255,255,255,0) 40%)}
+.label b{display:block;font:800 54px/1 Geist;color:#2a1d14;letter-spacing:-1.5px}
+.label i{display:block;font:500 26px/1.25 Geist;font-style:normal;color:#3d2e22;margin-top:10px}
+.label u{display:block;font:500 19px/1.2 GeistMono;text-decoration:none;color:#6b5a48;margin-top:4px}
+/* depth of field: rows far from the focus row blur */
+.item.far{filter:blur(1.6px)}
+.item.near{filter:blur(3px)}
+.vig{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(90% 70% at 50% 42%,transparent 55%,rgba(10,5,2,.55) 100%),
+   linear-gradient(180deg,rgba(255,230,190,.10),transparent 30%)}
+.dust{position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(circle,rgba(255,240,210,.8) 0 1.2px,transparent 1.6px),radial-gradient(circle,rgba(255,240,210,.6) 0 .8px,transparent 1.2px);
+  background-size:173px 211px,97px 131px;background-position:20px 40px,60px 10px}
+</style></head><body>
+<div class="desk"></div>
+<div class="stage"><div class="lid"><div class="grid">
+
+<!-- 1 retro TV -->
+<div class="item far"><div class="stk" style="--m:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 330 330%22><rect x=%2220%22 y=%2275%22 width=%22290%22 height=%22225%22 rx=%2250%22/></svg>')">
+<svg viewBox="0 0 330 330"><path d="M120 85 85 30M210 85l40-55" stroke="#fff" stroke-width="30" stroke-linecap="round"/><path d="M120 85 85 30M210 85l40-55" stroke="#2b2b33" stroke-width="12" stroke-linecap="round"/>
+<rect x="20" y="75" width="290" height="225" rx="50" fill="#fff"/><rect x="34" y="89" width="262" height="197" rx="38" fill="#e8552f"/>
+<rect x="52" y="108" width="178" height="158" rx="28" fill="#1b1830"/><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset=".55" stop-color="#ff5e8a"/><stop offset="1" stop-color="#5a2a9c"/></linearGradient></defs>
+<rect x="62" y="118" width="158" height="138" rx="20" fill="url(#sky)"/><circle cx="141" cy="190" r="30" fill="#ffe27a"/><path d="M62 220q40-28 80 0t78 0v36H62z" fill="#2b2160"/>
+<circle cx="262" cy="140" r="15" fill="#2b2b33"/><circle cx="262" cy="190" r="15" fill="#2b2b33"/><rect x="248" y="226" width="28" height="36" rx="6" fill="#2b2b33" opacity=".7"/></svg>
+<div class="foil"></div><div class="gloss"></div></div>
+<div class="label"><b>HyperFrames</b><i>write HTML, get a video</i><u>heygen-com/hyperframes</u></div></div>
+
+<!-- 2 heart (lottie) -->
+<div class="item far"><div class="stk" style="--m:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 330 330%22><path d=%22M165 300C40 210 20 150 20 110 20 55 65 25 108 25c27 0 46 14 57 32 11-18 30-32 57-32 43 0 88 30 88 85 0 40-20 100-145 190z%22/></svg>')">
+<svg viewBox="0 0 330 330"><defs><radialGradient id="hb" cx=".35" cy=".3"><stop offset="0" stop-color="#3a4a52"/><stop offset="1" stop-color="#0d1418"/></radialGradient></defs>
+<path d="M165 300C40 210 20 150 20 110 20 55 65 25 108 25c27 0 46 14 57 32 11-18 30-32 57-32 43 0 88 30 88 85 0 40-20 100-145 190z" fill="#fff"/>
+<path d="M165 280C55 200 36 148 36 112 36 66 72 41 108 41c26 0 45 15 57 37 12-22 31-37 57-37 36 0 72 25 72 71 0 36-19 88-129 168z" fill="url(#hb)"/>
+<path d="M165 210c-46-34-58-56-58-74 0-17 13-28 27-28 14 0 24 9 31 22 7-13 17-22 31-22 14 0 27 11 27 28 0 18-12 40-58 74z" fill="#e8344e"/>
+<path d="M130 125c10-6 22-4 28 6" stroke="#ff9aa8" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+<div class="foil"></div><div class="gloss"></div></div>
+<div class="label"><b>Lottie</b><i>After Effects, live on the web</i><u>airbnb/lottie-web</u></div></div>
+
+<!-- 3 cut-out (rembg) -->
+<div class="item"><div class="stk" style="--m:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 330 330%22><rect x=%2215%22 y=%2240%22 width=%22300%22 height=%22250%22 rx=%2240%22/></svg>')">
+<svg viewBox="0 0 330 330"><rect x="15" y="40" width="300" height="250" rx="40" fill="#fff"/><rect x="31" y="56" width="268" height="218" rx="28" fill="#cfe7f5"/>
+<path d="M31 210h268v36a28 28 0 0 1-28 28H59a28 28 0 0 1-28-28z" fill="#8fc48a"/><circle cx="250" cy="100" r="22" fill="#ffd24a"/>
+<g><path d="M110 250c-8-50 0-90 55-90s63 40 55 90z" fill="#7d5cff"/><circle cx="165" cy="128" r="48" fill="#9c86ff"/><rect x="130" y="112" width="70" height="34" rx="17" fill="#1b1830"/><circle cx="150" cy="129" r="8" fill="#6affc1"/><circle cx="180" cy="129" r="8" fill="#6affc1"/><path d="M165 80V62" stroke="#1b1830" stroke-width="6"/><circle cx="165" cy="58" r="8" fill="#ff5e8a"/></g>
+<path d="M100 258c-14-60-4-104 20-128 4-34 26-60 45-60s41 26 45 60c24 24 34 68 20 128z" fill="none" stroke="#1b1830" stroke-width="5" stroke-dasharray="14 10"/>
+<g transform="translate(232 222) rotate(-30)"><circle cx="-12" cy="22" r="11" fill="none" stroke="#e8552f" stroke-width="6"/><circle cx="12" cy="22" r="11" fill="none" stroke="#e8552f" stroke-width="6"/><path d="M-6 13 8-22M6 13-8-22" stroke="#555" stroke-width="6" stroke-linecap="round"/></g></svg>
+<div class="foil" style="opacity:.45"></div><div class="gloss"></div></div>
+<div class="label"><b>rembg</b><i>cut out any subject</i><u>danielgatis/rembg</u></div></div>
+
+<!-- 4 pixel fox (esrgan) -->
+<div class="item"><div class="stk" style="--m:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 330 330%22><path d=%22M30 30l80 60h110l80-60-10 140-115 140L40 170z%22/></svg>')">
+<svg viewBox="0 0 330 330"><path d="M30 30l80 60h110l80-60-10 140-115 140L40 170z" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
+<path d="M50 58l62 46h106l62-46-8 108-107 128L58 166z" fill="#f2752b"/><path d="M165 292 92 200q73-25 146 0z" fill="#fff4e6"/>
+<path d="M60 74 100 104 70 140z M270 74 230 104 260 140z" fill="#2b2b33"/>
+<g fill="#2b2b33"><rect x="112" y="160" width="22" height="22" rx="4"/><rect x="196" y="160" width="22" height="22" rx="4"/><path d="M152 230h26l-13 16z"/></g>
+<g opacity=".9"><rect x="165" y="104" width="24" height="24" fill="#e0611c"/><rect x="189" y="104" width="24" height="24" fill="#ff9a52"/><rect x="213" y="104" width="24" height="24" fill="#d1561a"/><rect x="189" y="128" width="24" height="24" fill="#f7a35c"/><rect x="213" y="128" width="24" height="24" fill="#e66a22"/><rect x="237" y="128" width="20" height="24" fill="#c94f16"/></g>
+<rect x="128" y="52" width="74" height="40" rx="20" fill="#2f6bff" stroke="#fff" stroke-width="5"/><text x="165" y="80" text-anchor="middle" font-family="Geist" font-weight="800" font-size="24" fill="#fff">4x</text></svg>
+<div class="foil"></div><div class="gloss"></div></div>
+<div class="label"><b>Real-ESRGAN</b><i>blurry clips, sharp again</i><u>xinntao/Real-ESRGAN</u></div></div>
+
+<!-- 5 cube (three.js) -->
+<div class="item near"><div class="stk" style="--m:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 330 330%22><circle cx=%22165%22 cy=%22165%22 r=%22150%22/></svg>')">
+<svg viewBox="0 0 330 330"><circle cx="165" cy="165" r="150" fill="#fff"/><circle cx="165" cy="165" r="134" fill="#14122a"/>
+<path d="M165 72 250 120v96l-85 48-85-48v-96z" fill="#3b2fd6"/><path d="M165 72 250 120 165 168 80 120z" fill="#7a6cff"/><path d="M165 168v96l85-48v-96z" fill="#2a20a8"/>
+<g stroke="#6affc1" stroke-width="3" fill="none" opacity=".9"><path d="M165 72 250 120v96l-85 48-85-48v-96zM80 120l85 48 85-48M165 168v96"/><path d="M122 96l85 48M208 96l-85 48M122 144v96M208 144v96" opacity=".5"/></g></svg>
+<div class="foil"></div><div class="gloss"></div></div>
+<div class="label"><b>Three.js</b><i>real 3D in any tab</i><u>mrdoob/three.js</u></div></div>
+
+<!-- 6 MP4 file (ffmpeg) -->
+<div class="item near"><div class="stk" style="--m:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 330 330%22><path d=%22M60 15h150l80 80v220H60z%22/></svg>')">
+<svg viewBox="0 0 330 330"><path d="M60 15h150l80 80v220H60z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><path d="M76 31h126l72 72v196H76z" fill="#22a05a"/><path d="M202 31v72h72z" fill="#7fe0a5"/>
+<g><rect x="96" y="110" width="22" height="80" fill="#ff5e5e"/><rect x="118" y="110" width="22" height="80" fill="#ffd24a"/><rect x="140" y="110" width="22" height="80" fill="#6affc1"/><rect x="162" y="110" width="22" height="80" fill="#6ad2ff"/><rect x="184" y="110" width="22" height="80" fill="#c86aff"/><rect x="206" y="110" width="22" height="80" fill="#ff6ad5"/></g>
+<text x="175" y="245" text-anchor="middle" font-family="Geist" font-weight="900" font-size="54" fill="#fff">MP4</text>
+<rect x="92" y="44" width="84" height="32" rx="8" fill="#1b1830"/><text x="134" y="67" text-anchor="middle" font-family="GeistMono" font-weight="700" font-size="20" fill="#fff">H.264</text></svg>
+<div class="foil" style="opacity:.5"></div><div class="gloss"></div></div>
+<div class="label"><b>FFmpeg</b><i>the clean final MP4</i><u>FFmpeg/FFmpeg</u></div></div>
+
+</div></div></div>
+<div class="dust"></div><div class="vig"></div>
+</body></html>

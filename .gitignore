@@ -1,0 +1,8 @@
+# Your videos and renders stay local
+edited_videos/
+.claude/skills/*/renders/
+.claude/skills/**/_work/
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
